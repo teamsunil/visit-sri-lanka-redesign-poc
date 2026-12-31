@@ -214,7 +214,26 @@ ul.tl{padding-left:20px;margin:12px 0}ul.tl li{margin:5px 0}ul.tl li::marker{col
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes rv{from{opacity:.25;transform:translateY(44px)}}}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.puff{display:none}}
 
-</style></head><body>
+</style><script>
+  document.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    const viewSource = key === 'u' && event.ctrlKey &&
+      !event.altKey && !event.shiftKey && !event.metaKey;
+    const devToolsKey = ['i', 'j', 'c'].includes(key) ||
+      (event.altKey && ['KeyI', 'KeyJ', 'KeyC'].includes(event.code));
+    const devToolsShortcut = (event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey) ||
+      (event.metaKey && event.altKey && !event.ctrlKey && !event.shiftKey);
+
+    if (key === 'f12' || viewSource || (devToolsKey && devToolsShortcut)) {
+      event.preventDefault();
+    }
+  });
+</script>
+</head><body>
 <div class="view" role="navigation" aria-label="Demo view"><span>Proof of concept</span><a href="#/">Customer site</a><a href="#/desk">Staff desk</a></div>
 <header><div class="in"><a class="logo" href="#/"><img data-im="logo" alt="Visit Sri Lanka Tours, the service like no other"></a><button class="burger" aria-label="Menu" aria-expanded="false"></button><nav><a href="#/book/1" data-k="book">Train tickets</a><a href="#/tours" data-k="tours">Tours</a><a href="#/trips" data-k="trips">Day trips</a><a href="#/places" data-k="places">Places to visit</a><a href="#/faq" data-k="faq">FAQ</a><a href="#/contact" data-k="contact">Contact</a><a href="#/track" data-k="track">Track booking</a><a class="mob" href="tel:01273306049">Call 01273 306049</a></nav><a class="btn small" href="#/book/1">Book now</a></div></header>
 <main></main>
